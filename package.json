@@ -1,0 +1,19 @@
+{
+  "name": "pi-gpt-prompt-profiles",
+  "version": "0.1.0",
+  "description": "Model-specific coding, writing and UI prompt profiles for GPT models in Pi.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xwell/pi-gpt-prompt-profiles.git"
+  },
+  "homepage": "https://github.com/xwell/pi-gpt-prompt-profiles#readme",
+  "bugs": {
+    "url": "https://github.com/xwell/pi-gpt-prompt-profiles/issues"
+  },
+  "type": "module",
+  "keywords": ["pi-package", "pi-extension", "gpt", "prompt-profiles", "cliproxyapi"],
+  "files": ["index.js", "README.md", "README.zh-CN.md", "LICENSE"],
+  "pi": { "extensions": ["./index.js"] },
+  "scripts": { "test": "node --test test/*.test.js" }
+}
