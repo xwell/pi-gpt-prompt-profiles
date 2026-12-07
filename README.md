@@ -2,7 +2,7 @@
 
 English | [简体中文](https://github.com/xwell/pi-gpt-prompt-profiles/blob/main/README.zh-CN.md)
 
-Two fixed prompt profiles for GPT-6 / 6.1 and GPT-6.2 in Pi, covering coding, writing, and UI design preferences. Use them with Pi directly or alongside stage-specific instructions from Trellis and OpenSpec. The prompts are written in English and ask the model to respond in the reader's language.
+Two fixed prompt profiles for GPT-6 / 6.1 and GPT-6.2 in Pi, covering coding, code review/design advice, writing, and UI design preferences. Use them with Pi directly or alongside stage-specific instructions from Trellis and OpenSpec. The prompts are written in English and ask the model to respond in the reader's language.
 
 ## Installation
 
@@ -33,13 +33,13 @@ The original release was verified with Pi 1.5.2 and uses its structured system-p
 | Models | Default preferences |
 | --- | --- |
 | `gpt-6-astra`, `gpt-6-sol`, `gpt-6-luna`, `gpt-6.1-sol`, `gpt-6.1-sol-fast`, `gpt-6.1-terra` | Match verification to the change, answer directly, and reduce repeated checks and formulaic summaries |
-| `gpt-6.2-astra`, `gpt-6.2-sol` | Preserve behavior that callers rely on, add tests for concrete regressions, and make final explanations understandable on their own |
+| `gpt-6.2-astra`, `gpt-6.2-sol` | Preserve external behavior while updating in-repo callers directly instead of leaving shims, add tests for concrete regressions, and make final explanations understandable on their own |
 
-Both profiles require a concrete purpose for new fallbacks, retries, and abstractions. For UI work, they favor the project's existing visual language, a clear primary action, and concise interface copy. The user, project, and active workflow determine deliverables, approvals, and required checks. Read and edit the complete prompts in `index.js`.
+Both profiles validate at external/untrusted boundaries, trust invariant-checked internal callers, prefer failing fast over silent fallbacks, and weigh expected real-world loss (`likelihood × impact`) against architectural entropy during both implementation and code/design review. For UI work, they favor the project's existing visual language, a clear primary action, and concise interface copy. The user, project, and active workflow determine deliverables, approvals, and required checks. Read and edit the complete prompts in `index.js`.
 
 ## Providers and caching
 
-During `before_agent_start`, the extension updates only its own `systemPromptOptions.sections.pi_gpt6_prompt_preferences` section. Models in the same group use fixed text, so follow-up questions and switches between frontend and backend tasks retain the same profile. Other models run without these preferences. If a workflow forces a complete system-prompt replacement, Pi uses that workflow's prompt.
+During `before_agent_start`, the extension updates only its own `systemPromptOptions.sections.pi_gpt_prompt_preferences` section. Models in the same group use fixed text, so follow-up questions and switches between frontend and backend tasks retain the same profile. Other models run without these preferences. If a workflow forces a complete system-prompt replacement, Pi uses that workflow's prompt.
 
 | Verified path | Location in the first request of a new Pi 1.5.2 session |
 | --- | --- |
