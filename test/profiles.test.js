@@ -29,10 +29,28 @@ for (const [provider, api] of [
     const second = run(model("gpt-6.2-astra"), "Design a page");
     assert.match(second, /understandable on its own/);
     assert.match(second, /update those callers directly rather than keeping compatibility shims/);
+    assert.match(second, /clear visual hierarchy/);
     assert.notEqual(first, second);
     assert.equal(run(model("gpt-6.2-sol"), "Fix the API"), second);
-    for (const other of [undefined, model("gpt-5.6-sol"), model("gpt-6.3-sol"), { ...model("gpt-6.2-sol"), api: "other" }]) {
-      run(model("gpt-6-astra"));
+    const third = run(model("gpt-6.3-astra"), "Review code");
+    assert.match(third, /architectural entropy/);
+    assert.match(third, /existing design system and visual references/);
+    assert.doesNotMatch(third, /clear visual hierarchy/);
+    assert.match(third, /evaluate the feedback on its merits/);
+    assert.match(third, /change approach within task scope/);
+    assert.match(third, /progress updates at natural milestones/);
+    assert.match(third, /Distinguish between context that helps you write/);
+    assert.notEqual(third, first);
+    assert.notEqual(third, second);
+    assert.equal(run(model("gpt-6.3-astra"), "Design a page"), third);
+    for (const other of [
+      undefined,
+      model("gpt-5.6-sol"),
+      model("gpt-6.3-sol"),
+      { ...model("gpt-6.2-sol"), api: "other" },
+      { ...model("gpt-6.3-astra"), api: "other" },
+    ]) {
+      run(model("gpt-6.3-astra"));
       assert.equal(run(other), undefined);
       assert.deepEqual(sections, workflow);
     }

@@ -2,7 +2,7 @@
 
 English | [简体中文](https://github.com/xwell/pi-gpt-prompt-profiles/blob/main/README.zh-CN.md)
 
-Two fixed prompt profiles for GPT-6 / 6.1 and GPT-6.2 in Pi, covering coding, code review/design advice, writing, and UI design preferences. Use them with Pi directly or alongside stage-specific instructions from Trellis and OpenSpec. The prompts are written in English and ask the model to respond in the reader's language.
+Three fixed prompt profiles for GPT-6 / 6.1, GPT-6.2, and GPT-6.3 Astra in Pi, covering coding, code review/design advice, writing, and UI design preferences. Use them with Pi directly or alongside stage-specific instructions from Trellis and OpenSpec. The prompts are written in English and ask the model to respond in the reader's language.
 
 ## Installation
 
@@ -34,8 +34,9 @@ The original release was verified with Pi 1.5.2 and uses its structured system-p
 | --- | --- |
 | `gpt-6-astra`, `gpt-6-sol`, `gpt-6-luna`, `gpt-6.1-sol`, `gpt-6.1-sol-fast`, `gpt-6.1-terra` | Match verification to the change, answer directly, and reduce repeated checks and formulaic summaries |
 | `gpt-6.2-astra`, `gpt-6.2-sol` | Preserve external behavior while updating in-repo callers directly instead of leaving shims, add tests for concrete regressions, and make final explanations understandable on their own |
+| `gpt-6.3-astra` | Keep project conventions and visual references while trimming broad UI/style scaffolding; evaluate challenges on their merits, pivot around self-created obstacles within scope, share milestone progress updates on ongoing multi-step work, and keep internal context out of outward writing |
 
-Both profiles validate at external/untrusted boundaries, trust invariant-checked internal callers, prefer failing fast over silent fallbacks, and weigh expected real-world loss (`likelihood × impact`) against architectural entropy during both implementation and code/design review. For UI work, they favor the project's existing visual language, a clear primary action, and concise interface copy. The user, project, and active workflow determine deliverables, approvals, and required checks. Read and edit the complete prompts in `index.js`.
+All three profiles validate at external/untrusted boundaries, trust invariant-checked internal callers, prefer failing fast over silent fallbacks, and weigh expected real-world loss (`likelihood × impact`) against architectural entropy during both implementation and code/design review. For UI work, all profiles follow the project's existing design system and visual references, while GPT-6 / 6.1 and GPT-6.2 also include general hierarchy, imagery, and copy guidance (trimmed for GPT-6.3 Astra per OpenAI's guide). The user, project, and active workflow determine deliverables, approvals, and required checks. Read and edit the complete prompts in `index.js`.
 
 ## Providers and caching
 
@@ -46,7 +47,7 @@ During `before_agent_start`, the extension updates only its own `systemPromptOpt
 | cpa, `openai-responses`, reasoning model with the developer role enabled | The `developer` message at `input[0]` |
 | CLIProxyAPI provider 1.4.25, `cliproxyapi-codex-responses` | Top-level `instructions` |
 
-Model matching also supports Pi's native `openai-codex-responses`. Pi and the provider manage request serialization, session restoration, tools, and cache keys. GPT-6.2 places top-level `instructions` after `input` in the Responses API, so this text has different prefix-reuse conditions on the Codex path compared with the standard Responses path. Actual cache hits also depend on the upstream proxy, model, and caching policy. Compare `usage.input_tokens_details.cached_tokens` across consecutive requests using the same model in the same session. [OpenAI model guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra) · [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)
+Model matching also supports Pi's native `openai-codex-responses`. Pi and the provider manage request serialization, session restoration, tools, and cache keys. GPT-6.2 and later models place top-level `instructions` after `input` in the Responses API, so this text has different prefix-reuse conditions on the Codex path compared with the standard Responses path. Actual cache hits also depend on the upstream proxy, model, and caching policy. Compare `usage.input_tokens_details.cached_tokens` across consecutive requests using the same model in the same session. [OpenAI model guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) · [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)
 
 ## Verification and publishing
 

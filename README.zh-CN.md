@@ -2,7 +2,7 @@
 
 [English](https://github.com/xwell/pi-gpt-prompt-profiles/blob/main/README.md) | 简体中文
 
-为 Pi 中的 GPT‑6 / 6.1 和 GPT‑6.2 提供两组固定的编码、代码审查/架构评估、写作与界面设计偏好。适合直接使用 Pi，也可以配合 Trellis、OpenSpec 的阶段指令。提示词使用英文，要求模型使用读者的语言回复。
+为 Pi 中的 GPT‑6 / 6.1、GPT‑6.2 和 GPT‑6.3 Astra 提供三组固定的编码、代码审查/架构评估、写作与界面设计偏好。适合直接使用 Pi，也可以配合 Trellis、OpenSpec 的阶段指令。提示词使用英文，要求模型使用读者的语言回复。
 
 ## 安装
 
@@ -34,8 +34,9 @@ pi install npm:pi-gpt-prompt-profiles
 | --- | --- |
 | `gpt-6-astra`、`gpt-6-sol`、`gpt-6-luna`、`gpt-6.1-sol`、`gpt-6.1-sol-fast`、`gpt-6.1-terra` | 按改动范围验证，直接回答，减少重复检查和模板化总结 |
 | `gpt-6.2-astra`、`gpt-6.2-sol` | 保留外部依赖行为、仓内契约变更直接同步更新调用方而不留死兼容垫片，按具体回归补测试，交付说明能独立读懂 |
+| `gpt-6.3-astra` | 保留项目约定与视觉参考、精简宽泛的界面与风格约束；基于证据评估异议，遇自生阻碍时在范围内换路推进，长任务按自然节点汇报进度，并区分写作参考上下文与对外沟通内容 |
 
-两组均要求只在外部/不可信边界做校验、信任内部契约、优先快速失败（Fail-Fast）而非静默吞错兜底，并在写代码、审代码与方案评估时统一衡量「不修的期望损失（概率 × 影响）」与「修复引入的架构熵增」。做界面时，优先沿用项目的视觉语言，突出主要操作，精简界面文案。用户、项目和当前工作流决定交付物、审批及必做检查。可以在 `index.js` 中查看和修改完整提示词。
+三组均要求只在外部/不可信边界做校验、信任内部契约、优先快速失败（Fail-Fast）而非静默吞错兜底，并在写代码、审代码与方案评估时统一衡量「不修的期望损失（概率 × 影响）」与「修复引入的架构熵增」。做界面时，三组均沿用项目现有的设计系统与视觉参考，GPT‑6 / 6.1 与 GPT‑6.2 额外保留视觉层级、配图与文案的通用约束（GPT‑6.3 Astra 按官方指南移除这类宽泛前端约束）。用户、项目和当前工作流决定交付物、审批及必做检查。可以在 `index.js` 中查看和修改完整提示词。
 
 ## Provider 与缓存
 
@@ -46,7 +47,7 @@ pi install npm:pi-gpt-prompt-profiles
 | cpa，`openai-responses`，启用 developer 角色的推理模型 | `input[0]` 的 `developer` 消息 |
 | CLIProxyAPI provider 1.4.25，`cliproxyapi-codex-responses` | 顶层 `instructions` |
 
-模型匹配也支持 Pi 原生 `openai-codex-responses`。请求序列化、会话恢复、工具和缓存键由 Pi 和 provider 管理。GPT‑6.2 在 Responses API 上把顶层 `instructions` 排在 `input` 后，因此 Codex 路径的这段文本没有标准 Responses 路径相同的前缀复用条件。实际命中还取决于上游代理、模型及其缓存策略，可比较同一会话同一模型连续请求的 `usage.input_tokens_details.cached_tokens`。[OpenAI 模型指南](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra) · [提示词缓存](https://developers.openai.com/api/docs/guides/prompt-caching)
+模型匹配也支持 Pi 原生 `openai-codex-responses`。请求序列化、会话恢复、工具和缓存键由 Pi 和 provider 管理。GPT‑6.2 及后续模型在 Responses API 上把顶层 `instructions` 排在 `input` 后，因此 Codex 路径的这段文本没有标准 Responses 路径相同的前缀复用条件。实际命中还取决于上游代理、模型及其缓存策略，可比较同一会话同一模型连续请求的 `usage.input_tokens_details.cached_tokens`。[OpenAI 模型指南](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) · [提示词缓存](https://developers.openai.com/api/docs/guides/prompt-caching)
 
 ## 验证和发布
 
